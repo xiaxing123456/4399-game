@@ -15,6 +15,9 @@ window.APP_VERSION = '1.0.0';
 
     let activeCategory = 'all';
     let searchQuery = '';
+    const PAGE_SIZE = 20;
+    let visibleCount = PAGE_SIZE;
+    let currentFiltered = [];
 
     function escapeHtml(value) {
       return String(value ?? '').replace(/[&<>"']/g, ch => ({
@@ -51,6 +54,71 @@ window.APP_VERSION = '1.0.0';
     }
 
     // 3. Render Filtered Game Cards
+    function gameCardHtml(game) {
+      const isAstra = game.isAstra === true;
+      const artwork = game.coverUrl
+        ? `<img class="cover-img" src="${escapeHtml(safeUrl(game.coverUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer">`
+        : `<i data-lucide="${isAstra ? 'image-off' : escapeHtml(game.icon)}" style="color:${isAstra ? '#B8A7D6' : escapeHtml(game.iconColor)};"></i>`;
+      const metric = isAstra
+        ? `<span class="card-rating"><i data-lucide="eye" style="width:13px;height:13px;"></i>${formatViews(game.views)}</span>`
+        : `<span class="card-rating"><i data-lucide="star" style="width:13px;height:13px;fill:#FF8E3C;"></i>${escapeHtml(game.rating)}</span>`;
+      const authorLine = isAstra
+        ? `<p class="astra-author">@${escapeHtml(game.author || '未知作者')}${game.postDate ? ' · ' + escapeHtml(game.postDate) : ''}</p>`
+        : '';
+      const actionLabel = isAstra ? (game.playUrl ? '试玩' : '看原帖') : 'Play Now';
+      const gradient = game.bgGradient || 'linear-gradient(135deg, #F4D2F1 0%, #D3C1EE 100%)';
+
+      return `
+      <article class="game-card" onclick="openDetail('${game.slug}')">
+        <div class="card-thumb" style="background: ${escapeHtml(gradient)};">
+          <span class="card-badge">${escapeHtml(game.categoryLabel)}</span>
+          ${metric}
+          ${artwork}
+        </div>
+        <div class="card-body">
+          <h3 class="card-title">${escapeHtml(game.title)}</h3>
+          ${authorLine}
+          <p class="card-tagline">${escapeHtml(game.tagline)}</p>
+          <div class="card-tags">
+            ${game.tags.map(tag => `<span class="mini-tag">#${escapeHtml(tag)}</span>`).join('')}
+          </div>
+          <div class="card-actions" onclick="event.stopPropagation()">
+            <button class="btn-detail" onclick="openDetail('${game.slug}')">Details</button>
+            <a 
+              href="${escapeHtml(safeUrl(game.externalUrl))}" 
+              target="_blank" 
+              rel="noopener noreferrer nofollow" 
+              class="btn-play"
+            >
+              <span>${actionLabel}</span>
+              <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+            </a>
+          </div>
+        </div>
+      </article>
+    `;
+    }
+
+    function updateLoadMoreButton() {
+      const wrap = document.getElementById('loadMoreWrap');
+      const text = document.getElementById('loadMoreText');
+      const remaining = currentFiltered.length - visibleCount;
+      wrap.style.display = remaining > 0 ? 'flex' : 'none';
+      if (remaining > 0) {
+        text.textContent = `加载更多（剩余 ${remaining} 个）`;
+      }
+    }
+
+    function loadMoreGames() {
+      const nextItems = currentFiltered.slice(visibleCount, visibleCount + PAGE_SIZE);
+      if (!nextItems.length) return;
+      const grid = document.getElementById('gamesGrid');
+      grid.insertAdjacentHTML('beforeend', nextItems.map(gameCardHtml).join(''));
+      visibleCount += nextItems.length;
+      updateLoadMoreButton();
+      lucide.createIcons();
+    }
+
     function renderGames() {
       const grid = document.getElementById('gamesGrid');
       const emptyState = document.getElementById('emptyState');
@@ -70,6 +138,9 @@ window.APP_VERSION = '1.0.0';
         return matchCat && matchSearch;
       });
 
+      currentFiltered = filtered;
+      visibleCount = PAGE_SIZE;
+
       const currentCatObj = CATEGORIES.find(c => c.slug === activeCategory);
       headingEl.textContent = searchQuery ? `Search: "${searchQuery}"` : (currentCatObj ? currentCatObj.name : 'All Games');
       countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
@@ -77,56 +148,14 @@ window.APP_VERSION = '1.0.0';
       if (filtered.length === 0) {
         grid.innerHTML = '';
         emptyState.style.display = 'block';
+        updateLoadMoreButton();
         lucide.createIcons();
         return;
       }
 
       emptyState.style.display = 'none';
-      grid.innerHTML = filtered.map(game => {
-        const isAstra = game.isAstra === true;
-        const artwork = game.coverUrl
-          ? `<img class="cover-img" src="${escapeHtml(safeUrl(game.coverUrl))}" alt="" loading="lazy" referrerpolicy="no-referrer">`
-          : `<i data-lucide="${isAstra ? 'image-off' : escapeHtml(game.icon)}" style="color:${isAstra ? '#B8A7D6' : escapeHtml(game.iconColor)};"></i>`;
-        const metric = isAstra
-          ? `<span class="card-rating"><i data-lucide="eye" style="width:13px;height:13px;"></i>${formatViews(game.views)}</span>`
-          : `<span class="card-rating"><i data-lucide="star" style="width:13px;height:13px;fill:#FF8E3C;"></i>${escapeHtml(game.rating)}</span>`;
-        const authorLine = isAstra
-          ? `<p class="astra-author">@${escapeHtml(game.author || '未知作者')}${game.postDate ? ' · ' + escapeHtml(game.postDate) : ''}</p>`
-          : '';
-        const actionLabel = isAstra ? (game.playUrl ? '试玩' : '看原帖') : 'Play Now';
-        const gradient = game.bgGradient || 'linear-gradient(135deg, #F4D2F1 0%, #D3C1EE 100%)';
-
-        return `
-        <article class="game-card" onclick="openDetail('${game.slug}')">
-          <div class="card-thumb" style="background: ${escapeHtml(gradient)};">
-            <span class="card-badge">${escapeHtml(game.categoryLabel)}</span>
-            ${metric}
-            ${artwork}
-          </div>
-          <div class="card-body">
-            <h3 class="card-title">${escapeHtml(game.title)}</h3>
-            ${authorLine}
-            <p class="card-tagline">${escapeHtml(game.tagline)}</p>
-            <div class="card-tags">
-              ${game.tags.map(tag => `<span class="mini-tag">#${escapeHtml(tag)}</span>`).join('')}
-            </div>
-            <div class="card-actions" onclick="event.stopPropagation()">
-              <button class="btn-detail" onclick="openDetail('${game.slug}')">Details</button>
-              <a 
-                href="${escapeHtml(safeUrl(game.externalUrl))}" 
-                target="_blank" 
-                rel="noopener noreferrer nofollow" 
-                class="btn-play"
-              >
-                <span>${actionLabel}</span>
-                <i data-lucide="external-link" style="width:14px;height:14px;"></i>
-              </a>
-            </div>
-          </div>
-        </article>
-      `;
-      }).join('');
-
+      grid.innerHTML = filtered.slice(0, visibleCount).map(gameCardHtml).join('');
+      updateLoadMoreButton();
       lucide.createIcons();
     }
 

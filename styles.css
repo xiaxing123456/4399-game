@@ -527,6 +527,37 @@
       box-shadow: 0 6px 16px rgba(255, 130, 160, 0.5);
     }
 
+    /* Load More */
+    .load-more-wrap {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      margin-top: 32px;
+    }
+
+    .load-more-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid var(--color-secondary);
+      padding: 12px 32px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: #7D63B8;
+      cursor: pointer;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.2s;
+    }
+
+    .load-more-btn:hover {
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      transform: translateY(-2px);
+    }
+
     /* Game Detail View (SPA Route Simulation) */
     #detail-view {
       display: none;
