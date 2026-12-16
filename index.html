@@ -1,24 +1,21 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PlayBun - GPT-6.3 Astra Games</title>
-  <meta name="description" content="浏览 GPT-6.3 Astra 游戏帖子，查看封面、作者、浏览量、原帖与试玩地址。" />
-  <meta name="keywords" content="GPT-6.3 Astra, AI games, 游戏试玩, PlayBun" />
-  <meta property="og:title" content="PlayBun - GPT-6.3 Astra Games" />
-  <meta property="og:description" content="GPT-6.3 Astra 游戏帖子合集，原帖与试玩链接直达。" />
+  <title>PlayBun - 每天挑点值得玩的 AI 小游戏</title>
+  <meta name="description" content="PlayBun 从 180 个 AI 游戏实验里，挑出今天值得试玩的：今日主打、本周精选、热门榜、主题合集与创作者专题。" />
+  <meta name="keywords" content="AI小游戏, AI游戏试玩, GPT-6.3 Astra, PlayBun, 小游戏推荐" />
+  <meta property="og:title" content="PlayBun - 每天挑点值得玩的 AI 小游戏" />
+  <meta property="og:description" content="180 个 AI 游戏实验，Bun 先帮你挑出值得点开的那批。" />
   <meta property="og:type" content="website" />
-  
-  <!-- Google Fonts: Fredoka (Cute Rounded Headings) & Nunito (Soft Body) -->
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
-  
-  <!-- Lucide Icons -->
+
   <script src="https://unpkg.com/lucide@latest"></script>
 
-  <!-- Google AdSense -->
   <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-6822546626495984"
      crossorigin="anonymous"></script>
 
@@ -26,138 +23,160 @@
 </head>
 <body>
 
-  <!-- Header -->
   <header>
     <div class="nav-container">
-      <a href="#/" class="logo" onclick="showHome(event)">
+      <a href="#/" class="logo" data-action="home">
         <div class="logo-badge">
           <i data-lucide="rabbit"></i>
         </div>
         <span>Play<span class="pink">Bun</span></span>
       </a>
 
-      <div class="search-bar">
+      <label class="search-bar">
         <i data-lucide="search"></i>
-        <input type="text" id="searchInput" placeholder="搜索游戏名、作者或标签..." oninput="handleSearch()" />
-      </div>
+        <input type="search" id="searchInput" aria-label="搜索游戏" placeholder="搜游戏名、作者、玩法..." oninput="handleSearch()" />
+      </label>
     </div>
   </header>
 
-  <!-- Home View -->
   <div id="home-view">
     <section class="hero-section">
       <div class="hero-card">
         <div>
           <div class="hero-pill">
             <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
-            <span>GPT-6.3 Astra Games</span>
+            <span>AI 游戏策展站</span>
           </div>
-          <h1 class="hero-title">Explore <span>GPT-6.3 Astra</span> Games</h1>
+          <h1 class="hero-title">今天，玩点<span>不一样的 AI 小游戏</span></h1>
           <p class="hero-desc">
-            全部 Astra 游戏帖子已本地收录，点击卡片即可查看封面、作者、浏览量与试玩地址。
+            从 180 个 AI 游戏实验里，Bun 先帮你挑出值得点开的。看一句话点评，挑一个，直接去试玩。
           </p>
+          <div class="hero-actions">
+            <button class="hero-primary" data-action="scroll" data-value="library">
+              开始探索 <i data-lucide="arrow-right" style="width:17px;height:17px;"></i>
+            </button>
+            <button class="hero-secondary" data-action="random">
+              <i data-lucide="shuffle" style="width:17px;height:17px;"></i> 随机来一款
+            </button>
+          </div>
           <div class="hero-perks">
-            <div class="perk-item"><i data-lucide="gamepad-2"></i> 180 篇游戏帖子</div>
-            <div class="perk-item"><i data-lucide="heart"></i> 本地封面快照</div>
-            <div class="perk-item"><i data-lucide="external-link"></i> 原帖与试玩直链</div>
+            <div class="perk-item"><i data-lucide="gamepad-2"></i> 180 个游戏实验</div>
+            <div class="perk-item"><i data-lucide="sparkles"></i> 每日精选</div>
+            <div class="perk-item"><i data-lucide="external-link"></i> 创作者直达</div>
           </div>
         </div>
 
         <div class="mascot-stage">
           <div class="mascot-circle">
-            <!-- Kawaii Bunny Gamer SVG Mascot -->
             <svg viewBox="0 0 120 120" width="140" height="140">
-              <!-- Ears -->
               <ellipse cx="44" cy="30" rx="11" ry="26" fill="#FFF" stroke="#FF9FB5" stroke-width="4" transform="rotate(-10 44 30)"/>
               <ellipse cx="44" cy="32" rx="5" ry="17" fill="#FFD1DC" transform="rotate(-10 44 32)"/>
               <ellipse cx="76" cy="30" rx="11" ry="26" fill="#FFF" stroke="#FF9FB5" stroke-width="4" transform="rotate(10 76 30)"/>
               <ellipse cx="76" cy="32" rx="5" ry="17" fill="#FFD1DC" transform="rotate(10 76 32)"/>
-              <!-- Headphone Band -->
               <path d="M26 64 C26 36, 94 36, 94 64" fill="none" stroke="#C9B8F5" stroke-width="7" stroke-linecap="round"/>
-              <!-- Face -->
               <circle cx="60" cy="68" r="30" fill="#FFFFFF" stroke="#FF9FB5" stroke-width="4"/>
-              <!-- Headphones -->
               <rect x="20" y="56" width="12" height="24" rx="6" fill="#FF9FB5"/>
               <rect x="88" y="56" width="12" height="24" rx="6" fill="#FF9FB5"/>
-              <!-- Eyes & Cheeks -->
               <circle cx="49" cy="66" r="3.5" fill="#4A3B47"/>
               <circle cx="71" cy="66" r="3.5" fill="#4A3B47"/>
               <ellipse cx="42" cy="73" rx="5" ry="3" fill="#FFB8C9"/>
               <ellipse cx="78" cy="73" rx="5" ry="3" fill="#FFB8C9"/>
-              <!-- Nose & Mouth -->
               <path d="M56 73 Q60 77 64 73" fill="none" stroke="#4A3B47" stroke-width="2.5" stroke-linecap="round"/>
               <circle cx="60" cy="70" r="2.5" fill="#FF82A0"/>
-              <!-- Mini Controller -->
               <rect x="42" y="88" width="36" height="16" rx="8" fill="#C9B8F5" stroke="#fff" stroke-width="2"/>
               <circle cx="51" cy="96" r="2.5" fill="#FFF"/>
               <circle cx="69" cy="94" r="2" fill="#FF9FB5"/>
               <circle cx="69" cy="98" r="2" fill="#FFF"/>
             </svg>
-            <span class="brand-font" style="font-size:14px;color:#FF7E9D;margin-top:4px;">Ready to Play!</span>
+            <span class="mascot-label">Bun 今日推荐：Aftershock</span>
           </div>
         </div>
       </div>
     </section>
 
     <main>
-      <!-- Category Pills -->
-      <div class="categories-bar" id="categoryBar"></div>
+      <section id="spotlightSection">
+        <div class="section-heading-row">
+          <h2><i data-lucide="crown" style="color:#FF9FB5;"></i> 今日主打</h2>
+          <span>Bun 帮你先试了，点开就能去玩</span>
+        </div>
+        <div id="spotlightCard"></div>
+      </section>
+
+      <section id="weeklySection">
+        <div class="section-heading-row">
+          <h2><i data-lucide="calendar-heart" style="color:#7D63B8;"></i> 本周 5 选</h2>
+          <span>每周更新，先收藏周末慢慢玩</span>
+        </div>
+        <div class="weekly-grid" id="weeklyPicks"></div>
+      </section>
+
+      <section>
+        <div class="section-heading-row">
+          <h2><i data-lucide="layout-grid" style="color:#7D63B8;"></i> 按玩法逛</h2>
+          <span>不知道玩什么？从一个类型开始</span>
+        </div>
+        <div class="collections-grid" id="collectionsBar"></div>
+      </section>
+
+      <section>
+        <div class="section-heading-row">
+          <h2><i data-lucide="users" style="color:#FF9FB5;"></i> 创作者专题</h2>
+          <span>同一个原帖里，常常藏着好几款游戏</span>
+        </div>
+        <div class="authors-bar" id="authorsBar"></div>
+      </section>
 
       <div class="astra-note" id="astraNote">
         <i data-lucide="sparkles" style="color:#7D63B8;width:18px;height:18px;"></i>
-        <span>GPT-6.3 Astra 专题：全部帖子及封面已保存到本地，点击卡片可查看原帖与试玩地址。</span>
+        <span>内容整理自深蓝AI游戏，版权归各原作者所有。先看点评，再点卡片，试玩会在新标签页打开。</span>
         <a href="https://shenlanai.com/ai-games/?view=astra" target="_blank" rel="noopener noreferrer nofollow">来源：深蓝AI游戏</a>
       </div>
 
-      <!-- Games Header -->
-      <div class="section-header">
+      <div id="library" class="library-anchor"></div>
+      <div class="categories-bar" id="categoryBar"></div>
+
+      <div class="section-header library-heading">
         <h2 class="section-title">
           <i data-lucide="sparkles" style="color:#FF9FB5;"></i>
-          <span id="sectionHeading">All Games</span>
+          <span id="sectionHeading">编辑精选</span>
         </h2>
-        <span class="game-count" id="gameCount">0 games</span>
+        <span class="game-count" id="gameCount">0 款游戏</span>
       </div>
 
-      <!-- Games Grid -->
       <div class="games-grid" id="gamesGrid"></div>
 
-      <!-- Load More -->
       <div class="load-more-wrap" id="loadMoreWrap">
-        <button class="load-more-btn" id="loadMoreBtn" onclick="loadMoreGames()">
+        <button class="load-more-btn" data-action="load-more">
           <i data-lucide="chevron-down" style="width:18px;height:18px;"></i>
           <span id="loadMoreText">加载更多</span>
         </button>
       </div>
 
-      <!-- Empty Search State -->
       <div class="empty-state" id="emptyState">
         <i data-lucide="cloud-rain" style="width:48px;height:48px;color:#C9B8F5;margin-bottom:12px;"></i>
-        <h3>No matching games found</h3>
-        <p style="color:var(--color-text-muted);margin-top:6px;">没有找到匹配的游戏，换个关键词或清除搜索试试。</p>
+        <h3 id="emptyTitle">没有找到匹配的游戏</h3>
+        <p id="emptyDesc" style="color:var(--color-text-muted);margin-top:6px;">换个关键词，或者去「编辑精选」看看。</p>
       </div>
     </main>
   </div>
 
-  <!-- Game Detail View -->
   <main id="detail-view">
-    <button class="back-btn" onclick="showHome()">
+    <button class="back-btn" data-action="home">
       <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
-      Back to All Games
+      返回游戏库
     </button>
-
-    <div class="detail-card" id="detailContent"></div>
+    <div id="detailContent"></div>
   </main>
 
-  <!-- Footer -->
   <footer>
     <p class="brand-font" style="font-size:18px;color:var(--color-text-main);margin-bottom:6px;">
-      Play<span style="color:#FF7E9D;">Bun</span> — GPT-6.3 Astra Games
+      Play<span style="color:#FF7E9D;">Bun</span> — AI 小游戏策展站
     </p>
-    <p>所有游戏版权归各原作者所有，链接直达原帖或第三方试玩页面。</p>
-    <p>GPT-6.3 Astra 帖子来自 <a href="https://shenlanai.com/ai-games/?view=astra" target="_blank" rel="noopener noreferrer nofollow" style="color:#7D63B8;font-weight:800;">深蓝AI游戏</a>，版权归各原作者所有。</p>
+    <p>每周更新「本周 5 选」。所有游戏版权归各原作者所有，链接直达原帖或第三方试玩页面。</p>
+    <p>帖子来自 <a href="https://shenlanai.com/ai-games/?view=astra" target="_blank" rel="noopener noreferrer nofollow" style="color:#7D63B8;font-weight:800;">深蓝AI游戏</a>，专题标签为 GPT-6.3 Astra。</p>
   </footer>
 
-  <!-- GPT-6.3 Astra 游戏帖子本地快照 -->
   <script src="astra-games.js"></script>
   <script src="app.js"></script>
 </body>
