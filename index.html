@@ -1,0 +1,1036 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PlayBun - Cute Online Games Portal | Free Kawaii HTML5 Games</title>
+  <meta name="description" content="Play free cute and cozy HTML5 games online at PlayBun! Explore kawaii dress-up, puzzle, pet care, and pastel simulation games directly in your browser." />
+  <meta name="keywords" content="cute games, kawaii games, cozy online games, free HTML5 games, pastel games, PlayBun" />
+  <meta property="og:title" content="PlayBun - Cute Online Games Portal" />
+  <meta property="og:description" content="100% Free, Cozy & Cute HTML5 Games. Click Play Now to jump straight into the fun!" />
+  <meta property="og:type" content="website" />
+  
+  <!-- Google Fonts: Fredoka (Cute Rounded Headings) & Nunito (Soft Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    :root {
+      --bg-page: #FFF9F4;
+      --bg-card: #FFFFFF;
+      --color-primary: #FF9FB5;
+      --color-primary-hover: #FF82A0;
+      --color-secondary: #C9B8F5;
+      --color-text-main: #4A3B47;
+      --color-text-muted: #8C7A88;
+
+      /* Pastel Category Palette */
+      --pastel-pink: #F4D2F1;
+      --pastel-lavender: #D3C1EE;
+      --pastel-periwinkle: #C9D3F4;
+      --pastel-mint: #D9F4EE;
+      --pastel-sage: #C6ECC9;
+
+      --radius-sm: 14px;
+      --radius-md: 22px;
+      --radius-lg: 30px;
+      --shadow-soft: 0 8px 24px rgba(255, 159, 181, 0.14);
+      --shadow-hover: 0 14px 32px rgba(201, 184, 245, 0.30);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-page);
+      color: var(--color-text-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+      background-image: 
+        radial-gradient(circle at 12% 18%, rgba(244, 210, 241, 0.35) 0%, transparent 28%),
+        radial-gradient(circle at 88% 12%, rgba(201, 184, 245, 0.30) 0%, transparent 32%),
+        radial-gradient(circle at 82% 75%, rgba(217, 244, 238, 0.45) 0%, transparent 30%);
+    }
+
+    h1, h2, h3, .brand-font {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+
+    /* Header / Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(255, 249, 244, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 2px solid rgba(255, 159, 181, 0.18);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .logo-badge {
+      width: 42px;
+      height: 42px;
+      background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(255, 159, 181, 0.35);
+      transform: rotate(-4deg);
+    }
+
+    .logo span.pink {
+      color: #FF7E9D;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 12px 20px 12px 44px;
+      border-radius: 999px;
+      border: 2px solid #F7DCE4;
+      background: #FFFFFF;
+      font-family: inherit;
+      font-size: 15px;
+      color: var(--color-text-main);
+      outline: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 14px rgba(255, 159, 181, 0.08);
+    }
+
+    .search-bar input:focus {
+      border-color: var(--color-primary);
+      box-shadow: 0 0 0 4px rgba(255, 159, 181, 0.2);
+    }
+
+    .search-bar svg {
+      position: absolute;
+      left: 16px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--color-primary);
+      width: 18px;
+      height: 18px;
+    }
+
+    /* Hero Banner */
+    .hero-section {
+      max-width: 1200px;
+      margin: 28px auto 16px;
+      padding: 0 24px;
+    }
+
+    .hero-card {
+      background: linear-gradient(135deg, #FFE8F0 0%, #F3EBFF 55%, #E7F9F5 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 48px;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+      align-items: center;
+      gap: 32px;
+      border: 3px solid #FFFFFF;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #FFFFFF;
+      color: #FF7E9D;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+      box-shadow: 0 4px 10px rgba(255, 159, 181, 0.15);
+    }
+
+    .hero-title {
+      font-size: 44px;
+      line-height: 1.15;
+      margin-bottom: 14px;
+      color: var(--color-text-main);
+    }
+
+    .hero-title span {
+      color: #FF7E9D;
+    }
+
+    .hero-desc {
+      font-size: 17px;
+      color: var(--color-text-muted);
+      margin-bottom: 24px;
+      max-width: 520px;
+    }
+
+    .hero-perks {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .perk-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(255, 255, 255, 0.78);
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-main);
+    }
+
+    .perk-item svg {
+      color: #FF7E9D;
+      width: 17px;
+      height: 17px;
+    }
+
+    /* Cute CSS Mascot Illustration */
+    .mascot-stage {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      position: relative;
+    }
+
+    .mascot-circle {
+      width: 220px;
+      height: 220px;
+      background: #FFFFFF;
+      border-radius: 50%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 12px 30px rgba(201, 184, 245, 0.35);
+      border: 4px solid #FFE2EC;
+      animation: float 3.6s ease-in-out infinite;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    /* Main Container */
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 20px 24px 64px;
+    }
+
+    /* Category Filter Pills */
+    .categories-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      overflow-x: auto;
+      padding: 12px 4px 24px;
+      scrollbar-width: none;
+    }
+
+    .categories-bar::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-btn {
+      border: 2px solid transparent;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--color-text-main);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(74, 59, 71, 0.05);
+    }
+
+    .cat-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .cat-btn.active {
+      background: var(--color-primary) !important;
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(255, 159, 181, 0.45);
+    }
+
+    /* Section Header */
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 20px;
+    }
+
+    .section-title {
+      font-size: 26px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .game-count {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--color-text-muted);
+      background: #FFFFFF;
+      padding: 4px 12px;
+      border-radius: 999px;
+    }
+
+    /* Game Grid */
+    .games-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 24px;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid #FCEBF0;
+      box-shadow: var(--shadow-soft);
+      transition: all 0.28s cubic-bezier(0.34, 1.56, 0.64, 1);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+    }
+
+    .game-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-hover);
+      border-color: var(--color-secondary);
+    }
+
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card-thumb svg {
+      width: 68px;
+      height: 68px;
+      transition: transform 0.3s ease;
+    }
+
+    .game-card:hover .card-thumb svg {
+      transform: scale(1.12) rotate(4deg);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--color-text-main);
+    }
+
+    .card-rating {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      background: rgba(255, 255, 255, 0.92);
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
+      color: #FF8E3C;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+    }
+
+    .card-title {
+      font-size: 20px;
+      margin-bottom: 6px;
+      color: var(--color-text-main);
+    }
+
+    .card-tagline {
+      font-size: 14px;
+      color: var(--color-text-muted);
+      margin-bottom: 14px;
+      flex: 1;
+    }
+
+    .card-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .mini-tag {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: #FFF4F7;
+      color: #FF7E9D;
+    }
+
+    .card-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .btn-detail {
+      flex: 1;
+      padding: 10px;
+      border-radius: 999px;
+      border: 2px solid #F3E8FF;
+      background: #FAF6FF;
+      color: #7D63B8;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-detail:hover {
+      background: var(--color-secondary);
+      color: #FFFFFF;
+      border-color: var(--color-secondary);
+    }
+
+    .btn-play {
+      flex: 1.3;
+      padding: 10px 14px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--color-primary), #FF82A0);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 14px;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      box-shadow: 0 4px 12px rgba(255, 130, 160, 0.35);
+      transition: all 0.2s;
+    }
+
+    .btn-play:hover {
+      transform: scale(1.03);
+      box-shadow: 0 6px 16px rgba(255, 130, 160, 0.5);
+    }
+
+    /* Game Detail View (SPA Route Simulation) */
+    #detail-view {
+      display: none;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #FFFFFF;
+      border: 2px solid #FCE8EE;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 15px;
+      color: var(--color-text-main);
+      cursor: pointer;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 12px rgba(255, 159, 181, 0.1);
+      transition: all 0.2s;
+    }
+
+    .back-btn:hover {
+      border-color: var(--color-primary);
+      transform: translateX(-3px);
+    }
+
+    .detail-card {
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      padding: 36px;
+      border: 2px solid #FCEBF0;
+      box-shadow: var(--shadow-soft);
+      display: grid;
+      grid-template-columns: 360px 1fr;
+      gap: 36px;
+      align-items: center;
+    }
+
+    .detail-artwork {
+      aspect-ratio: 4 / 3;
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+
+    .detail-artwork svg {
+      width: 110px;
+      height: 110px;
+    }
+
+    .detail-title {
+      font-size: 36px;
+      margin: 10px 0;
+    }
+
+    .detail-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 18px 0 24px;
+    }
+
+    .meta-chip {
+      background: #FFF9F4;
+      border: 1.5px solid #F7E4EC;
+      padding: 8px 16px;
+      border-radius: var(--radius-sm);
+      font-size: 14px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-play-huge {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      background: linear-gradient(135deg, var(--color-primary) 0%, #FF7B9C 100%);
+      color: #FFFFFF;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 20px;
+      padding: 16px 36px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(255, 123, 156, 0.42);
+      transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .btn-play-huge:hover {
+      transform: translateY(-3px) scale(1.03);
+    }
+
+    .external-notice {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--color-text-muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 60px 20px;
+      background: #FFFFFF;
+      border-radius: var(--radius-lg);
+      border: 2px dashed #F4D2F1;
+      display: none;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      color: var(--color-text-muted);
+      font-size: 14px;
+      border-top: 2px solid rgba(255, 159, 181, 0.15);
+      background: rgba(255, 255, 255, 0.6);
+    }
+
+    @media (max-width: 820px) {
+      .hero-card, .detail-card {
+        grid-template-columns: 1fr;
+        padding: 28px;
+        text-align: center;
+      }
+      .hero-perks, .detail-meta, .external-notice {
+        justify-content: center;
+      }
+      .hero-title {
+        font-size: 32px;
+      }
+      .nav-container {
+        flex-direction: column;
+      }
+      .search-bar {
+        width: 100%;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#/" class="logo" onclick="showHome(event)">
+        <div class="logo-badge">
+          <i data-lucide="rabbit"></i>
+        </div>
+        <span>Play<span class="pink">Bun</span></span>
+      </a>
+
+      <div class="search-bar">
+        <i data-lucide="search"></i>
+        <input type="text" id="searchInput" placeholder="Search cute games, cats, boba, dress up..." oninput="handleSearch()" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Home View -->
+  <div id="home-view">
+    <section class="hero-section">
+      <div class="hero-card">
+        <div>
+          <div class="hero-pill">
+            <i data-lucide="sparkles" style="width:15px;height:15px;"></i>
+            <span>Cute Online Games Portal</span>
+          </div>
+          <h1 class="hero-title">Play Free <span>Cozy & Kawaii</span> Games Online</h1>
+          <p class="hero-desc">
+            Handpicked pastel HTML5 adventures, adorable pet care, and relaxing simulations. Zero downloads—just click <strong>Play Now</strong> to jump straight to the official game!
+          </p>
+          <div class="hero-perks">
+            <div class="perk-item"><i data-lucide="gamepad-2"></i> 100% Free Browser Games</div>
+            <div class="perk-item"><i data-lucide="heart"></i> Curated Kawaii Vibes</div>
+            <div class="perk-item"><i data-lucide="external-link"></i> Direct Official Links</div>
+          </div>
+        </div>
+
+        <div class="mascot-stage">
+          <div class="mascot-circle">
+            <!-- Kawaii Bunny Gamer SVG Mascot -->
+            <svg viewBox="0 0 120 120" width="140" height="140">
+              <!-- Ears -->
+              <ellipse cx="44" cy="30" rx="11" ry="26" fill="#FFF" stroke="#FF9FB5" stroke-width="4" transform="rotate(-10 44 30)"/>
+              <ellipse cx="44" cy="32" rx="5" ry="17" fill="#FFD1DC" transform="rotate(-10 44 32)"/>
+              <ellipse cx="76" cy="30" rx="11" ry="26" fill="#FFF" stroke="#FF9FB5" stroke-width="4" transform="rotate(10 76 30)"/>
+              <ellipse cx="76" cy="32" rx="5" ry="17" fill="#FFD1DC" transform="rotate(10 76 32)"/>
+              <!-- Headphone Band -->
+              <path d="M26 64 C26 36, 94 36, 94 64" fill="none" stroke="#C9B8F5" stroke-width="7" stroke-linecap="round"/>
+              <!-- Face -->
+              <circle cx="60" cy="68" r="30" fill="#FFFFFF" stroke="#FF9FB5" stroke-width="4"/>
+              <!-- Headphones -->
+              <rect x="20" y="56" width="12" height="24" rx="6" fill="#FF9FB5"/>
+              <rect x="88" y="56" width="12" height="24" rx="6" fill="#FF9FB5"/>
+              <!-- Eyes & Cheeks -->
+              <circle cx="49" cy="66" r="3.5" fill="#4A3B47"/>
+              <circle cx="71" cy="66" r="3.5" fill="#4A3B47"/>
+              <ellipse cx="42" cy="73" rx="5" ry="3" fill="#FFB8C9"/>
+              <ellipse cx="78" cy="73" rx="5" ry="3" fill="#FFB8C9"/>
+              <!-- Nose & Mouth -->
+              <path d="M56 73 Q60 77 64 73" fill="none" stroke="#4A3B47" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="60" cy="70" r="2.5" fill="#FF82A0"/>
+              <!-- Mini Controller -->
+              <rect x="42" y="88" width="36" height="16" rx="8" fill="#C9B8F5" stroke="#fff" stroke-width="2"/>
+              <circle cx="51" cy="96" r="2.5" fill="#FFF"/>
+              <circle cx="69" cy="94" r="2" fill="#FF9FB5"/>
+              <circle cx="69" cy="98" r="2" fill="#FFF"/>
+            </svg>
+            <span class="brand-font" style="font-size:14px;color:#FF7E9D;margin-top:4px;">Ready to Play!</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <main>
+      <!-- Category Pills -->
+      <div class="categories-bar" id="categoryBar"></div>
+
+      <!-- Games Header -->
+      <div class="section-header">
+        <h2 class="section-title">
+          <i data-lucide="sparkles" style="color:#FF9FB5;"></i>
+          <span id="sectionHeading">All Cute Games</span>
+        </h2>
+        <span class="game-count" id="gameCount">0 games</span>
+      </div>
+
+      <!-- Games Grid -->
+      <div class="games-grid" id="gamesGrid"></div>
+
+      <!-- Empty Search State -->
+      <div class="empty-state" id="emptyState">
+        <i data-lucide="cloud-rain" style="width:48px;height:48px;color:#C9B8F5;margin-bottom:12px;"></i>
+        <h3>No matching games found</h3>
+        <p style="color:var(--color-text-muted);margin-top:6px;">Try searching for "Boba", "Cat", "Dress Up", or reset filters!</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- Game Detail View -->
+  <main id="detail-view">
+    <button class="back-btn" onclick="showHome()">
+      <i data-lucide="arrow-left" style="width:18px;height:18px;"></i>
+      Back to All Games
+    </button>
+
+    <div class="detail-card" id="detailContent"></div>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p class="brand-font" style="font-size:18px;color:var(--color-text-main);margin-bottom:6px;">
+      Play<span style="color:#FF7E9D;">Bun</span> — Cute Online Games Portal
+    </p>
+    <p>All games belong to their respective creators. PlayBun links directly to official third-party HTML5 game hosts.</p>
+  </footer>
+
+  <script>
+    // 1. Local JSON Data Structure (Matches Vue 3 games.json & categories.json)
+    const CATEGORIES = [
+      { slug: 'all', name: 'All Games', icon: 'sparkles', color: '#FFFFFF' },
+      { slug: 'cozy', name: 'Cozy & Relax', icon: 'coffee', color: 'var(--pastel-mint)' },
+      { slug: 'dress-up', name: 'Dress Up', icon: 'shirt', color: 'var(--pastel-pink)' },
+      { slug: 'simulation', name: 'Cafe & Shop', icon: 'store', color: 'var(--pastel-periwinkle)' },
+      { slug: 'puzzle', name: 'Pastel Puzzle', icon: 'puzzle', color: 'var(--pastel-lavender)' },
+      { slug: 'pets', name: 'Cute Pets', icon: 'cat', color: 'var(--pastel-sage)' }
+    ];
+
+    const GAMES_DATA = [
+      {
+        id: 'boba-tea-shop',
+        slug: 'boba-tea-shop',
+        title: 'Boba Tea Bunny Cafe',
+        tagline: 'Brew pastel milk teas and serve adorable woodland customers!',
+        description: 'Step into your very own cozy boba shop! Mix strawberry milk tea, add chewy tapioca pearls, and decorate your pastel counter to attract cute bunny and bear regulars.',
+        category: 'simulation',
+        categoryLabel: 'Cafe & Shop',
+        bgGradient: 'linear-gradient(135deg, #FFE3EC 0%, #E2D9F9 100%)',
+        icon: 'cup-soda',
+        iconColor: '#FF7E9D',
+        tags: ['Cozy', 'Boba', 'Management'],
+        rating: '4.9',
+        controls: 'Mouse Click / Tap',
+        sourceSite: 'Poki Official',
+        externalUrl: 'https://poki.com'
+      },
+      {
+        id: 'pastel-closet',
+        slug: 'pastel-closet',
+        title: 'Kawaii Pastel Closet',
+        tagline: 'Style dreamy outfits, pastel hairstyles, and cute accessories.',
+        description: 'Express your kawaii fashion sense! Mix and match hundreds of frilly dresses, oversized sweaters, bunny ears, and dreamy backgrounds in this relaxing dress-up game.',
+        category: 'dress-up',
+        categoryLabel: 'Dress Up',
+        bgGradient: 'linear-gradient(135deg, #F4D2F1 0%, #FFE8F0 100%)',
+        icon: 'sparkles',
+        iconColor: '#B86FD6',
+        tags: ['Fashion', 'Kawaii', 'Avatar'],
+        rating: '4.8',
+        controls: 'Mouse Drag & Click',
+        sourceSite: 'Itch.io Web',
+        externalUrl: 'https://itch.io/games/html5/tag-cute'
+      },
+      {
+        id: 'mochi-cat-merge',
+        slug: 'mochi-cat-merge',
+        title: 'Mochi Cat Drop & Merge',
+        tagline: 'Drop squishy mochi kittens and merge them into giant chonky cats!',
+        description: 'An irresistibly cute physics puzzle game! Drop sleepy pastel mochi cats into the teacup and merge matching kitties until you unlock the legendary Rainbow Strawberry Cat.',
+        category: 'puzzle',
+        categoryLabel: 'Pastel Puzzle',
+        bgGradient: 'linear-gradient(135deg, #D3C1EE 0%, #C9D3F4 100%)',
+        icon: 'cat',
+        iconColor: '#6C5CE7',
+        tags: ['Merge', 'Cats', 'Relaxing'],
+        rating: '4.9',
+        controls: 'Mouse Move & Click',
+        sourceSite: 'CrazyGames',
+        externalUrl: 'https://www.crazygames.com'
+      },
+      {
+        id: 'pocket-hamster-home',
+        slug: 'pocket-hamster-home',
+        title: 'Pocket Hamster Room',
+        tagline: 'Decorate a tiny dollhouse and care for your chubby hamster.',
+        description: 'Feed sunflower seeds, spin the pastel exercise wheel, and unlock miniature furniture to build the coziest two-story hamster hideout.',
+        category: 'pets',
+        categoryLabel: 'Cute Pets',
+        bgGradient: 'linear-gradient(135deg, #C6ECC9 0%, #D9F4EE 100%)',
+        icon: 'heart',
+        iconColor: '#2E9E6B',
+        tags: ['Virtual Pet', 'Decor', 'Soft'],
+        rating: '4.7',
+        controls: 'Tap / Left Click',
+        sourceSite: 'Itch.io Web',
+        externalUrl: 'https://itch.io/games/html5/tag-cozy'
+      },
+      {
+        id: 'cloud-bakery',
+        slug: 'cloud-bakery',
+        title: 'Cloud Nine Bakery',
+        tagline: 'Bake fluffy strawberry shortcakes in a sky-high pastry kitchen.',
+        description: 'Whisk cream, frost pastel cupcakes, and package sweet orders with satin ribbons in this stress-free cozy baking adventure.',
+        category: 'cozy',
+        categoryLabel: 'Cozy & Relax',
+        bgGradient: 'linear-gradient(135deg, #D9F4EE 0%, #FFF0F5 100%)',
+        icon: 'cake-slice',
+        iconColor: '#E86F92',
+        tags: ['Baking', 'Cozy', 'Pastel'],
+        rating: '4.9',
+        controls: 'Mouse / Touch',
+        sourceSite: 'Poki Official',
+        externalUrl: 'https://poki.com'
+      },
+      {
+        id: 'starlight-sticker-book',
+        slug: 'starlight-sticker-book',
+        title: 'Starlight Sticker Diary',
+        tagline: 'Peel and place glossy kawaii stickers to complete dreamy scenes.',
+        description: 'Enjoy ASMR sticker peeling sounds as you arrange sparkling stars, sleepy moons, and plushies onto pastel diary pages.',
+        category: 'cozy',
+        categoryLabel: 'Cozy & Relax',
+        bgGradient: 'linear-gradient(135deg, #C9D3F4 0%, #F4D2F1 100%)',
+        icon: 'star',
+        iconColor: '#7C69EF',
+        tags: ['ASMR', 'Stickers', 'Chill'],
+        rating: '4.8',
+        controls: 'Drag & Drop',
+        sourceSite: 'Itch.io Web',
+        externalUrl: 'https://itch.io/games/html5/tag-kawaii'
+      }
+    ];
+
+    let activeCategory = 'all';
+    let searchQuery = '';
+
+    // 2. Render Category Pills
+    function renderCategories() {
+      const bar = document.getElementById('categoryBar');
+      bar.innerHTML = CATEGORIES.map(cat => `
+        <button 
+          class="cat-btn ${activeCategory === cat.slug ? 'active' : ''}" 
+          style="background-color: ${cat.color};"
+          onclick="selectCategory('${cat.slug}')"
+        >
+          <i data-lucide="${cat.icon}" style="width:16px;height:16px;"></i>
+          <span>${cat.name}</span>
+        </button>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // 3. Render Filtered Game Cards
+    function renderGames() {
+      const grid = document.getElementById('gamesGrid');
+      const emptyState = document.getElementById('emptyState');
+      const countEl = document.getElementById('gameCount');
+      const headingEl = document.getElementById('sectionHeading');
+
+      const filtered = GAMES_DATA.filter(game => {
+        const matchCat = activeCategory === 'all' || game.category === activeCategory;
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q || 
+          game.title.toLowerCase().includes(q) || 
+          game.tagline.toLowerCase().includes(q) ||
+          game.tags.some(t => t.toLowerCase().includes(q));
+        return matchCat && matchSearch;
+      });
+
+      const currentCatObj = CATEGORIES.find(c => c.slug === activeCategory);
+      headingEl.textContent = searchQuery ? `Search: "${searchQuery}"` : (currentCatObj ? currentCatObj.name : 'All Cute Games');
+      countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'game' : 'games'}`;
+
+      if (filtered.length === 0) {
+        grid.innerHTML = '';
+        emptyState.style.display = 'block';
+        lucide.createIcons();
+        return;
+      }
+
+      emptyState.style.display = 'none';
+      grid.innerHTML = filtered.map(game => `
+        <article class="game-card" onclick="openDetail('${game.slug}')">
+          <div class="card-thumb" style="background: ${game.bgGradient};">
+            <span class="card-badge">${game.categoryLabel}</span>
+            <span class="card-rating">
+              <i data-lucide="star" style="width:13px;height:13px;fill:#FF8E3C;"></i>
+              ${game.rating}
+            </span>
+            <i data-lucide="${game.icon}" style="color:${game.iconColor};"></i>
+          </div>
+          <div class="card-body">
+            <h3 class="card-title">${game.title}</h3>
+            <p class="card-tagline">${game.tagline}</p>
+            <div class="card-tags">
+              ${game.tags.map(tag => `<span class="mini-tag">#${tag}</span>`).join('')}
+            </div>
+            <div class="card-actions" onclick="event.stopPropagation()">
+              <button class="btn-detail" onclick="openDetail('${game.slug}')">Details</button>
+              <a 
+                href="${game.externalUrl}" 
+                target="_blank" 
+                rel="noopener noreferrer nofollow" 
+                class="btn-play"
+              >
+                <span>Play Now</span>
+                <i data-lucide="external-link" style="width:14px;height:14px;"></i>
+              </a>
+            </div>
+          </div>
+        </article>
+      `).join('');
+
+      lucide.createIcons();
+    }
+
+    // 4. Navigation & Filtering Handlers
+    function selectCategory(slug) {
+      activeCategory = slug;
+      renderCategories();
+      renderGames();
+    }
+
+    function handleSearch() {
+      searchQuery = document.getElementById('searchInput').value;
+      // Ensure we are on home view when searching
+      document.getElementById('detail-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+      renderGames();
+    }
+
+    function openDetail(slug) {
+      const game = GAMES_DATA.find(g => g.slug === slug);
+      if (!game) return;
+
+      document.title = `Play ${game.title} Online Free - PlayBun`;
+      document.getElementById('home-view').style.display = 'none';
+      const detailView = document.getElementById('detail-view');
+      detailView.style.display = 'block';
+
+      document.getElementById('detailContent').innerHTML = `
+        <div class="detail-artwork" style="background: ${game.bgGradient};">
+          <i data-lucide="${game.icon}" style="color:${game.iconColor};"></i>
+          <span style="margin-top:12px;font-weight:800;font-size:13px;background:rgba(255,255,255,0.85);padding:5px 14px;border-radius:999px;">
+            100% Free HTML5
+          </span>
+        </div>
+
+        <div>
+          <div class="card-tags" style="margin-bottom:8px;">
+            <span class="mini-tag" style="background:#F3E8FF;color:#7D63B8;">${game.categoryLabel}</span>
+            ${game.tags.map(t => `<span class="mini-tag">#${t}</span>`).join('')}
+          </div>
+
+          <h1 class="detail-title">${game.title}</h1>
+          <p style="font-size:16px;color:var(--color-text-muted);">${game.description}</p>
+
+          <div class="detail-meta">
+            <div class="meta-chip">
+              <i data-lucide="gamepad-2" style="width:17px;height:17px;color:#FF7E9D;"></i>
+              <span>Controls: ${game.controls}</span>
+            </div>
+            <div class="meta-chip">
+              <i data-lucide="star" style="width:17px;height:17px;color:#FF8E3C;"></i>
+              <span>Rating: ${game.rating} / 5.0</span>
+            </div>
+            <div class="meta-chip">
+              <i data-lucide="globe" style="width:17px;height:17px;color:#7D63B8;"></i>
+              <span>Host: ${game.sourceSite}</span>
+            </div>
+          </div>
+
+          <a 
+            href="${game.externalUrl}" 
+            target="_blank" 
+            rel="noopener noreferrer nofollow" 
+            class="btn-play-huge"
+          >
+            <i data-lucide="play" style="width:22px;height:22px;fill:currentColor;"></i>
+            <span>Play Now on Official Site</span>
+            <i data-lucide="external-link" style="width:18px;height:18px;"></i>
+          </a>
+
+          <p class="external-notice">
+            <i data-lucide="shield-check" style="width:15px;height:15px;color:#2E9E6B;"></i>
+            Opens directly on the third-party game site in a new tab (No iframe, no downloads).
+          </p>
+        </div>
+      `;
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function showHome(e) {
+      if (e) e.preventDefault();
+      document.title = 'PlayBun - Cute Online Games Portal | Free Kawaii HTML5 Games';
+      document.getElementById('detail-view').style.display = 'none';
+      document.getElementById('home-view').style.display = 'block';
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Initialize
+    renderCategories();
+    renderGames();
+  </script>
+</body>
+</html>
